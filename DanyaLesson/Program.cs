@@ -1,36 +1,20 @@
-﻿// 1)Произвести сложение двух чисел 5 разными способами.
+﻿using DanyaLesson;
 
-int exampleNumber_1 = 5;
-int exampleNumber_2 = 10;
+Random _random = new Random();
 
-// Способ 1
-int result = exampleNumber_1 + exampleNumber_2;
+const int MIN_LENGHT = 10;
+const int MAX_LENGHT = 100;
 
-// Способ 2
-int result_1 = 0;
-result_1 += exampleNumber_1;
-result_1 += exampleNumber_2;
+const int MIN_ELEMENT = 10;
+const int MAX_ELEMENT = 500;
 
-// Способ 3
-int result_2 = exampleNumber_1;
-result_2 += exampleNumber_2;
+int[] _heap = new int[_random.Next(MIN_LENGHT, MAX_LENGHT)];
 
-// Способ 4
-int result_3 = exampleNumber_1++;
-
-// Способ 5
-int result_4 = ++exampleNumber_1;
-
-// 2) Произвести замену значениями у двух переменных, без swap
-int temporaryNumber = exampleNumber_1;
-exampleNumber_1 = exampleNumber_2;
-exampleNumber_2 = exampleNumber_1;
-
-// Вывести 1000-7, до нуля.
-
-for (int i = 1000; i >= 0; i -= 7)
+for (int i = 0; i < _heap.Length; i++)
 {
-    Console.WriteLine($"{i} - 7 = {i - 7}");
+    _heap[i] = _random.Next(MIN_ELEMENT, MAX_ELEMENT);
 }
 
- 
+SmoothSort smoothSort = new SmoothSort(_heap);
+
+_heap = smoothSort.Sort();
